@@ -33,7 +33,13 @@ const InfoCardWrapper = ({
       style={[styles.cardWrapper]}
       entering={SlideInLeft.delay(index * 200)}
     >
-      <ThemeText>{title}</ThemeText>
+      <ThemeText
+        lightColor={colors.white}
+        darkColor={colors.white}
+        customStyle={styles.cardTitle}
+      >
+        {title}
+      </ThemeText>
 
       <View style={styles.row}>{children}</View>
     </Animated.View>
@@ -53,8 +59,20 @@ const InfoCardNumber = ({
       style={[styles.cardNumber]}
       entering={SlideInLeft.delay(index * 200)}
     >
-      <ThemeText classNameStyle="text-bold">{title}</ThemeText>
-      <ThemeText classNameStyle="text-[40px]">{String(value)}</ThemeText>
+      <ThemeText
+        lightColor={colors.white}
+        darkColor={colors.white}
+        customStyle={styles.cardTitle}
+      >
+        {title}
+      </ThemeText>
+      <ThemeText
+        lightColor={colors.white}
+        darkColor={colors.white}
+        classNameStyle="text-[40px]"
+      >
+        {String(value)}
+      </ThemeText>
     </Animated.View>
   );
 };
@@ -79,15 +97,29 @@ const InfoCardCategories = ({
           key={"Card" + index}
           style={[styles.cardNumber]}
         >
-          <ThemeText>
-            {category.name[language] + " " + categoryInfo[language]}
+          <ThemeText
+            lightColor={colors.white}
+            darkColor={colors.white}
+            customStyle={styles.cardTitleCenter}
+          >
+            {(category.name[language] ?? category.name[0]) +
+              " " +
+              categoryInfo[language]}
           </ThemeText>
           <View style={styles.countRow}>
-            <ThemeText classNameStyle="text-[40px]">
+            <ThemeText
+              lightColor={colors.white}
+              darkColor={colors.white}
+              classNameStyle="text-[40px]"
+            >
               {String(counts[index] || 0)}
             </ThemeText>
-            <ThemeText classNameStyle="text-sm">
-              {" item" + ((counts[index] || 0) > 1 ? "s" : "")}
+            <ThemeText
+              lightColor={colors.white}
+              darkColor={colors.white}
+              classNameStyle="text-sm"
+            >
+              {" " + (language === 4 ? "件" : localization.Items[language])}
             </ThemeText>
           </View>
         </Animated.View>
@@ -218,5 +250,14 @@ const styles = StyleSheet.create({
   countRow: {
     flexDirection: "row",
     alignItems: "center",
+  },
+  cardTitle: {
+    color: colors.white,
+    fontWeight: "600",
+  },
+  cardTitleCenter: {
+    color: colors.white,
+    fontWeight: "600",
+    textAlign: "center",
   },
 });

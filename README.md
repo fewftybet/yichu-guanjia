@@ -5,6 +5,38 @@
 
 衣橱管家帮你把衣柜“装进手机”：拍照记录每件衣物，按上装/下装/鞋子/配饰分类，管理集合；用造型库把衣服搭配成套并打上季节标签；每天一键记录穿搭，统计穿着次数并提醒洗衣。所有数据只保存在手机上，不需要账号，也没有网络权限。
 
+## 界面预览
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/01-home.png" width="230" alt="我的衣橱首页" />
+      <br /><sub><b>我的衣橱</b>：Material 3 大标题顶栏、集合 / 造型库入口、衣橱统计与调色 / 筛选 / 搜索按钮；底部为导航栏和“＋”添加入口。</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/02-add.png" width="230" alt="添加入口" />
+      <br /><sub><b>添加入口</b>：斜切双色面板，一键选择“添加一件新衣物”或“记录一次穿搭”。</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/03-category-tops.png" width="230" alt="上装类别" />
+      <br /><sub><b>类别浏览</b>：上装等大类以轮播卡片呈现，带雪碧图动画，右上角可直接进入类别编辑。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/04-category-shoes.png" width="230" alt="鞋子大类" />
+      <br /><sub><b>鞋子大类</b>：内置网眼鞋、篮球鞋、保暖鞋、帆布鞋、板鞋、老爹鞋、马丁靴等 11 种新鞋型。</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/05-edit-types.png" width="230" alt="编辑类别" />
+      <br /><sub><b>编辑类别</b>：系统内置类型（T恤、衬衫、夹克……）与自定义类型都可以重命名或删除。</sub>
+    </td>
+    <td align="center" width="33%"></td>
+  </tr>
+</table>
+
+> 以上截图来自真机运行（中文界面、Material 3 主题），后续版本界面可能略有调整。
+
 ## 功能特性
 
 - **衣橱管理**：上装 / 下装 / 鞋子 / 配饰四大类，记录名称、类型、版型、尺码、数量、颜色、季节、购买日期与照片
