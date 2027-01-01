@@ -24,12 +24,13 @@ import { RootState } from "../../redux/store";
 import { colors } from "../../utils/colors";
 import { localization } from "../../utils/localization";
 import { getSurfaceTones } from "../../utils/theme";
+import { getImageDataUri } from "../../utils/imageUri";
 
 const Thumb = ({ wardrobeItem }: { wardrobeItem: item }) => {
   if (wardrobeItem.image !== "") {
     return (
       <Image
-        source={{ uri: `data:image/*;base64,${wardrobeItem.image}` }}
+        source={{ uri: getImageDataUri(wardrobeItem.image) }}
         style={styles.thumb}
       />
     );

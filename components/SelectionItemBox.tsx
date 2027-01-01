@@ -1,5 +1,6 @@
 import { View, Image, Text, Pressable } from "react-native";
 import { layoutFinder } from "../utils/data";
+import { getImageDataUri } from "../utils/imageUri";
 import { Dispatch, SetStateAction } from "react";
 import { colors } from "../utils/colors";
 import { useSelector } from "react-redux";
@@ -80,7 +81,7 @@ export const SelectionItemBox = ({
         <Image
           style={{ resizeMode: "cover" }}
           className="w-full h-full rounded-2xl"
-          source={{ uri: `data:image/*;base64,${image}` }}
+          source={{ uri: getImageDataUri(image) }}
         />
       ) : (
         <View className={`flex flex-row rounded-2xl overflow-hidden ${boxStyle}`}>

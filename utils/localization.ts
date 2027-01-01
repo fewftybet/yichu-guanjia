@@ -652,6 +652,27 @@ export const localization = {
     "Hai {count} capi che hanno bisogno di lavaggio",
     "你有 {count} 件衣物需要清洗",
   ],
+  Auto_Remove_Background: [
+    "Auto-remove photo background",
+    "إزالة خلفية الصورة تلقائيًا",
+    "Eliminar el fondo de la foto automáticamente",
+    "Rimuovi automaticamente lo sfondo della foto",
+    "自动去除照片背景",
+  ],
+  Background_Removal_Info: [
+    "Cuts out the item with an on-device model; no internet needed. You can still add photos with the background kept.",
+    "يقطع العنصر باستخدام طراز على الجهاز دون الحاجة إلى الإنترنت. يمكنك إضافة صور مع الاحتفاظ بالخلفية.",
+    "Recorta la prenda con un modelo en el dispositivo, sin conexión. También puedes añadir fotos manteniendo el fondo.",
+    "Ritaglia il capo con un modello sul dispositivo, senza connessione. Puoi comunque aggiungere foto con lo sfondo.",
+    "使用设备本地模型自动抠图，无需联网；关闭后保留原背景。",
+  ],
+  Removing_Background: [
+    "Removing background…",
+    "جارٍ إزالة الخلفية…",
+    "Eliminando el fondo…",
+    "Rimozione dello sfondo…",
+    "正在去除照片背景…",
+  ],
 };
 
 export const clothingReminderMessages = [

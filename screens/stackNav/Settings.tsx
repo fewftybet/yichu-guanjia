@@ -13,6 +13,7 @@ import {
   laundryNumberSetter,
   setEnableLaundry,
   setHeatMap,
+  setAutoRemoveBackground,
   setReminder,
   userNameSetter,
 } from "../../redux/settingsSlice";
@@ -232,6 +233,32 @@ export const Settings = () => {
           </ThemeText>
         </View>
 
+        <View style={rowStyle}>
+          <ThemeText customStyle={styles.textLabel5}>
+            {localization.Auto_Remove_Background[language]}
+          </ThemeText>
+          <Checkbox
+            status={
+              storedSettings.autoRemoveBackground !== false
+                ? "checked"
+                : "unchecked"
+            }
+            onPress={() =>
+              dispatch(
+                setAutoRemoveBackground({
+                  autoRemoveBackground:
+                    storedSettings.autoRemoveBackground === false,
+                }),
+              )
+            }
+          />
+        </View>
+        <View style={{ flexDirection: isRtl ? "row-reverse" : "row" }}>
+          <Icon name="info-circle" size={18} color={colors.mainCyan} />
+          <ThemeText customStyle={styles.infoText}>
+            {localization.Background_Removal_Info[language]}
+          </ThemeText>
+        </View>
       </View>
     </ThemeView>
   );

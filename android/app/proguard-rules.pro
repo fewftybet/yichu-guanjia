@@ -36,3 +36,7 @@
 
 # Keep annotations / generics metadata used by reflection.
 -keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+
+# ONNX Runtime (JNI + reflection based Java API) used by background removal.
+-keep class ai.onnxruntime.** { *; }
+-dontwarn ai.onnxruntime.**

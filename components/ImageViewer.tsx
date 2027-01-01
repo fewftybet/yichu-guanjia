@@ -4,6 +4,7 @@ import addImage from "../assets/images/addImage.png";
 import { Image } from "react-native";
 import CustomModal from "./CustomModal";
 import useWidthScreen from "../hooks/useWidthScreen";
+import { getImageDataUri } from "../utils/imageUri";
 
 export const ImageViewer = ({
   imageUrl,
@@ -26,7 +27,7 @@ export const ImageViewer = ({
           source={
             imageUrl == ""
               ? addImage
-              : { uri: `data:image/*;base64,${imageUrl}` }
+              : { uri: getImageDataUri(imageUrl) }
           }
           className="w-full h-full rounded-md"
         />
@@ -41,7 +42,7 @@ export const ImageViewer = ({
           source={
             imageUrl == ""
               ? addImage
-              : { uri: `data:image/*;base64,${imageUrl}` }
+              : { uri: getImageDataUri(imageUrl) }
           }
           className="w-20 h-20 rounded-md object-contain"
         />

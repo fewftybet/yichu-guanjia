@@ -1,5 +1,6 @@
 // import { useNavigation } from "@react-navigation/native";
 import {
+  ActivityIndicator,
   Image,
   Pressable,
   StyleSheet,
@@ -55,6 +56,7 @@ import LaundryOptions from "../../assets/images/laundryOptions.png";
 import LaundryOptions2 from "../../assets/images/LaundryOptions2.png";
 import { LaundryOptionsModal } from "../../components/LaundryOptionsModal";
 import { ImageViewer } from "../../components/ImageViewer";
+import { removeImageBackground } from "../../utils/backgroundRemoval";
 
 export function get_random<T>(list: T[]): T {
   return list[Math.floor(Math.random() * list.length)];
@@ -130,6 +132,7 @@ export const ItemForm = ({
 
   const [visible, setVisible] = useState(false);
   const [imageModalVisible, setImageModalVisible] = useState(false);
+  const [removingBg, setRemovingBg] = useState(false);
   const [openLaundryOpt, setOpenLaundryOpt] = useState(false);
 
   const [maxLaundryNumber, setMaxLaundryNumber] = useState(
@@ -160,6 +163,9 @@ export const ItemForm = ({
   }
 
   function addItemHandler() {
+    if (removingBg) {
+      return;
+    }
     const errors = [];
 
     if (name.length <= 0) {
@@ -245,9 +251,14 @@ export const ItemForm = ({
 
   const colorsExtractor = async (base64: string) => {
     try {
+      const ext = base64.startsWith("UklGR")
+        ? "webp"
+        : base64.startsWith("iVBOR")
+        ? "png"
+        : "jpg";
       const tmp = `${
         ReactNativeBlobUtil.fs.dirs.CacheDir
-      }/palette_${Date.now()}.jpg`;
+      }/palette_${Date.now()}.${ext}`;
       await ReactNativeBlobUtil.fs.writeFile(tmp, base64, "base64");
       const uri = `file://${tmp}`;
       const pal: any = await getPalette(uri);
@@ -291,8 +302,23 @@ export const ItemForm = ({
                   response.uri,
                   "base64",
                 );
+                try {
+                  await ReactNativeBlobUtil.fs.unlink(response.uri);
+                } catch {}
                 console.log("imageSize", response.size);
-                setImageUrl(base64 || "");
+                let finalBase64 = base64 || "";
+                if (
+                  finalBase64 &&
+                  storedSettings.autoRemoveBackground !== false
+                ) {
+                  setRemovingBg(true);
+                  try {
+                    finalBase64 = await removeImageBackground(finalBase64);
+                  } finally {
+                    setRemovingBg(false);
+                  }
+                }
+                setImageUrl(finalBase64);
                 setImageModalVisible(false);
               })
               .catch(err => {
@@ -327,8 +353,23 @@ export const ItemForm = ({
                     response.uri,
                     "base64",
                   );
+                  try {
+                    await ReactNativeBlobUtil.fs.unlink(response.uri);
+                  } catch {}
                   console.log("imageSize", response.size);
-                  setImageUrl(base64 || "");
+                  let finalBase64 = base64 || "";
+                  if (
+                    finalBase64 &&
+                    storedSettings.autoRemoveBackground !== false
+                  ) {
+                    setRemovingBg(true);
+                    try {
+                      finalBase64 = await removeImageBackground(finalBase64);
+                    } finally {
+                      setRemovingBg(false);
+                    }
+                  }
+                  setImageUrl(finalBase64);
                   setImageModalVisible(false);
                 })
                 .catch(err => {
@@ -393,6 +434,14 @@ export const ItemForm = ({
           >
             {localization.Reset_Image[storedSettings.language]}
           </Button>
+          {removingBg && (
+            <View style={styles.removingRow}>
+              <ActivityIndicator size="small" color={appColors.mainCyan} />
+              <Text style={styles.removingText}>
+                {localization.Removing_Background[storedSettings.language]}
+              </Text>
+            </View>
+          )}
         </View>
       </CustomModal>
       <ThemeView>
@@ -674,6 +723,7 @@ export const ItemForm = ({
               mode="contained"
               buttonColor={appColors.mainCyan}
               textColor={appColors.white}
+              disabled={removingBg}
               onPress={addItemHandler}
             >
               {localization.Save[storedSettings.language]}
@@ -710,5 +760,14 @@ export const ItemForm = ({
   );
 };
 const styles = StyleSheet.create({
+  removingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    columnGap: 8,
+  },
+  removingText: {
+    fontSize: 14,
+  },
   customWidth: { width: "80%" },
 });

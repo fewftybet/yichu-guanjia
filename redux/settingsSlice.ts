@@ -11,6 +11,7 @@ export type SettingsType = {
   enableLaundry: boolean;
   enableReminder: boolean;
   enableHeatMap: boolean;
+  autoRemoveBackground: boolean;
   appVer: string;
   collectionSortValue: CollectionSortValue;
 };
@@ -21,6 +22,7 @@ const initialState: SettingsType = {
   enableLaundry: true,
   enableReminder: true,
   enableHeatMap: false,
+  autoRemoveBackground: true,
   appVer: "1.0.1",
   collectionSortValue: COLLECTION_SORT_VALUES.CUSTOM,
 };
@@ -46,6 +48,9 @@ const settingsSlice = createSlice({
     setHeatMap: (state, action) => {
       state.enableHeatMap = action.payload.enableHeatMap;
     },
+    setAutoRemoveBackground: (state, action) => {
+      state.autoRemoveBackground = action.payload.autoRemoveBackground;
+    },
     setCollectionSortValue: (state, action) => {
       state.collectionSortValue =
         action.payload.collectionSortValue ?? COLLECTION_SORT_VALUES.CUSTOM;
@@ -56,6 +61,7 @@ const settingsSlice = createSlice({
       state.name = action.payload.name;
       state.enableLaundry = action.payload.enableLaundry;
       state.enableReminder = action.payload.enableReminder;
+      state.autoRemoveBackground = action.payload.autoRemoveBackground ?? true;
       state.collectionSortValue =
         action.payload.collectionSortValue ?? COLLECTION_SORT_VALUES.CUSTOM;
     },
@@ -71,6 +77,7 @@ export const {
   setEnableLaundry,
   setReminder,
   setHeatMap,
+  setAutoRemoveBackground,
   setCollectionSortValue,
   importSettings,
   setAppVer,

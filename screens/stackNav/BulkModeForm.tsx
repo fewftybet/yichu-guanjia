@@ -26,6 +26,7 @@ import { getCategoryTypeOptions } from "../../utils/categoryTypes";
 import { launchImageLibrary, launchCamera } from "react-native-image-picker";
 import ReactNativeBlobUtil from "react-native-blob-util";
 import ImageResizer from "@bam.tech/react-native-image-resizer";
+import { removeImageBackground } from "../../utils/backgroundRemoval";
 import {
   getCollectionSortValue,
   getOrderedCollectionTags,
@@ -86,10 +87,16 @@ export const BulkModeForm = ({
           0,
         );
 
-        const imgBase64 = await ReactNativeBlobUtil.fs.readFile(
+        let imgBase64 = await ReactNativeBlobUtil.fs.readFile(
           response.uri,
           "base64",
         );
+        try {
+          await ReactNativeBlobUtil.fs.unlink(response.uri);
+        } catch {}
+        if (storedSettings.autoRemoveBackground !== false) {
+          imgBase64 = await removeImageBackground(imgBase64);
+        }
 
         dispatch(
           addItem({

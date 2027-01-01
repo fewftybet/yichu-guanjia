@@ -102,8 +102,8 @@ android {
         applicationId "com.myclosetx"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 10
-        versionName "1.2.0"
+        versionCode 11
+        versionName "1.3.0"
     }
     signingConfigs {
         debug {
@@ -136,6 +136,9 @@ dependencies {
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.0.0")
     
     implementation project(':react-native-splash-screen')
+
+    // On-device image segmentation (U2NetP) for automatic background removal.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

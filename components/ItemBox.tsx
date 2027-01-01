@@ -19,6 +19,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../redux/store";
 import { useTheme } from "react-native-paper";
 import { getSurfaceTones } from "../utils/theme";
+import { getImageDataUri } from "../utils/imageUri";
 
 export const ItemBox = ({
   image,
@@ -120,7 +121,7 @@ export const ItemBox = ({
 
             {image !== "" ? (
               <Image
-                source={{ uri: `data:image/*;base64,${image}` }}
+                source={{ uri: getImageDataUri(image) }}
                 style={styles.fullImage}
               />
             ) : (

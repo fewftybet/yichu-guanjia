@@ -52,6 +52,8 @@ export const importStoreFromJson = async (
               name: state.settings.name,
               enableLaundry: state.settings.enableLaundry,
               enableReminder: state.settings.enableReminder,
+              autoRemoveBackground:
+                state.settings.autoRemoveBackground ?? true,
               collectionSortValue: state.settings.collectionSortValue,
             }),
           );
